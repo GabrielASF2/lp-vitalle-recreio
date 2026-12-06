@@ -19,9 +19,9 @@
 :root {
   --ink: #172026;
   --ink-soft: #3e4a52;
-  --paper: #f4f0e8;
-  --paper-2: #ebe4d8;
-  --white: #fffcf7;
+  --paper: #e7eeeb;
+  --paper-2: #dce5e1;
+  --white: #f5f7f6;
   --line: rgba(23, 32, 38, 0.12);
   --gold: #b08968;
   --gold-2: #e7d3b4;
@@ -447,7 +447,7 @@ h3 {
   object-fit: cover;
 }
 
-.chapter-tide { background: var(--tide-paper); }
+.chapter-tide { background: #f3efe6; }
 
 .walk-layout {
   display: grid;
@@ -535,16 +535,17 @@ h3 {
   color: white;
 }
 
+.route li::marker { content: none; }
+
 .route li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.45em;
+  top: 0.55em;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #ffb1a4;
-  box-shadow: 0 14px 0 0 rgba(255, 177, 164, 0.35);
 }
 
 .route b { margin-right: 8px; }
@@ -617,12 +618,10 @@ h3 {
 
 .product-prainha .route li::before {
   background: var(--prainha-sun);
-  box-shadow: 0 14px 0 0 rgba(245, 133, 62, 0.35);
 }
 
 .product-americas .route li::before {
   background: var(--americas-aqua);
-  box-shadow: 0 14px 0 0 rgba(15, 168, 187, 0.35);
 }
 
 .chapter-prainha { padding-bottom: 0; }
@@ -1036,7 +1035,6 @@ legend { font-weight: 650; margin-bottom: 10px; }
   .btn, .dock { transition: none; }
 }
 
-.product-logo.logo-tide { width: min(320px, 78vw); }
 .product-logo.logo-americas { width: min(300px, 72vw); }
 
 .walk-price strong.is-ask {
@@ -1044,37 +1042,18 @@ legend { font-weight: 650; margin-bottom: 10px; }
   font-weight: 620;
 }
 
-.product-tide { background: #e6dfd4; }
+.product-tide { background: var(--tide-deep); }
 
 .product-tide .walk-panel {
-  color: var(--tide-deep);
-  background: var(--tide-paper);
+  background: var(--tide-deep);
   box-shadow: inset 0 8px 0 var(--tide-sand);
 }
 
-.product-tide .walk-panel h2,
-.product-tide .walk-panel h3,
-.product-tide .walk-panel p,
-.product-tide .walk-panel .where,
-.product-tide .route li { color: var(--tide-deep); }
-
-.product-tide .walk-panel p,
-.product-tide .walk-price small,
-.product-tide .fine.on-dark { color: rgba(23, 35, 49, 0.78); }
-
-.product-tide .walk-price {
-  border-top-color: rgba(23, 35, 49, 0.16);
-  border-bottom-color: rgba(23, 35, 49, 0.16);
-}
-
-.product-tide .route li::before {
-  background: var(--tide-sand);
-  box-shadow: 0 14px 0 0 rgba(152, 127, 101, 0.35);
-}
+.product-tide .route li::before { background: var(--tide-sand); }
 
 .btn-sand {
-  background: var(--tide-deep);
-  color: white;
+  background: var(--tide-sand);
+  color: var(--tide-deep);
 }
 
 .btn-aqua {
@@ -1094,5 +1073,6 @@ legend { font-weight: 650; margin-bottom: 10px; }
 .choice:has(input[value="americas"]:checked) small { color: rgba(255, 255, 255, 0.8); }
 
 .chapter-prainha .walk-photo img:first-child { object-position: center 68%; }
-.chapter-tide .walk-photo img:first-child { object-position: 28% center; }
+.chapter-tide .product-logo { width: min(280px, 100%); }
+.chapter-tide .walk-photo img:first-child { object-position: center 70%; }
 .chapter-americas .walk-photo img:first-child { object-position: center 42%; }
