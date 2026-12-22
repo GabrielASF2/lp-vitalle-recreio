@@ -801,14 +801,16 @@ legend { font-weight: 650; margin-bottom: 10px; }
 
 .choices {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
 .choice {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 2px;
   min-height: 48px;
   padding: 8px 10px;
   border-radius: 14px;
@@ -816,15 +818,41 @@ legend { font-weight: 650; margin-bottom: 10px; }
   cursor: pointer;
 }
 
-.choice small { color: var(--ink-soft); }
-.choice:has(input:checked) input { accent-color: white; }
-
+.choice span { min-width: 0; }
+.choice small {
+  grid-column: 2;
+  justify-self: start;
+  color: var(--ink-soft);
+}
 .choice:has(input:checked) { background: var(--ink); color: white; }
 .choice:has(input[value="prainha"]:checked) { background: var(--prainha); }
 .choice:has(input[value="tide"]:checked) { background: var(--tide); }
 .choice:has(input[value="americas"]:checked) { background: var(--americas); }
 .choice:has(input:checked) small { color: rgba(255, 255, 255, 0.8); }
-.choice input { accent-color: var(--ink); }
+
+.choice input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid rgba(23, 32, 38, 0.4);
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+}
+
+.choice input:checked {
+  border-color: white;
+}
+
+.choice input:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111;
+}
 
 .fields {
   display: grid;
@@ -1028,6 +1056,18 @@ legend { font-weight: 650; margin-bottom: 10px; }
   .wrap { width: min(1140px, calc(100% - 28px)); }
   .header { padding: 0 14px; }
   .walk-inset { width: min(58%, 220px) !important; left: 12px; bottom: 12px; }
+
+  .choice {
+    grid-template-columns: auto 1fr;
+    row-gap: 2px;
+    min-height: 70px;
+    padding: 10px 12px;
+  }
+
+  .choice small {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
